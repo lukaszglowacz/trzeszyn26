@@ -6,8 +6,9 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: podmień na docelową domenę (potrzebne do sitemap i tagów SEO)
-  site: 'https://trzeszyn26.pl',
+  // Docelowy adres (Vercel) — używany do sitemap, kanonicznych URL i tagów SEO.
+  // Gdy dojdzie własna domena, wystarczy podmienić tu i w public/robots.txt.
+  site: 'https://trzeszyn26.vercel.app',
   vite: {
     plugins: [tailwindcss()],
   },

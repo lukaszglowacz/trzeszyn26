@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trzeszyn26.pl/sitemap-index.xml
+Sitemap: https://trzeszyn26.vercel.app/sitemap-index.xml

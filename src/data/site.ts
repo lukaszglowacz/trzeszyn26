@@ -16,7 +16,7 @@ export const site = {
   // Krótki opis do SEO (meta description)
   seoDescription:
     'Trzeszyn 26 – rodzinne gospodarstwo. Świeże jaja od kur z wolnego wybiegu, sezonowe warzywa i zioła. Sprzedaż bezpośrednia i dostawa lokalna.',
-  domain: 'https://trzeszyn26.pl',
+  domain: 'https://trzeszyn26.vercel.app',
 };
 
 export const contact = {
