@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/*
+  Motyw wizualny gospodarstwa "Trzeszyn 26".
+  Tailwind v4 – tokeny definiujemy w @theme, potem używamy jak klas utility
+  (np. bg-cream, text-leaf, font-display).
+*/
+@theme {
+  /* Kolory marki */
+  --color-cream: #f7f3e9;
+  --color-cream-dark: #efe7d3;
+
+  --color-leaf-50: #f2f7ee;
+  --color-leaf-100: #e0ecd6;
+  --color-leaf-200: #c2d9ae;
+  --color-leaf-300: #9cc07f;
+  --color-leaf-400: #79a557;
+  --color-leaf: #5a8a3c;
+  --color-leaf-600: #456d2d;
+  --color-leaf-700: #375626;
+  --color-leaf-800: #2c4420;
+
+  --color-earth: #7a5c3e;
+  --color-earth-dark: #5b4229;
+
+  --color-harvest: #e8a13a;
+  --color-tomato: #d1502e;
+
+  --color-ink: #2b2a26;
+  --color-muted: #6f6a5c;
+
+  /* Typografia */
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Zaokrąglenia */
+  --radius-card: 1.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Delikatne pojawianie się sekcji przy wejściu w viewport */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

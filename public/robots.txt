@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trzeszyn26.pl/sitemap-index.xml

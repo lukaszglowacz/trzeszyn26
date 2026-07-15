@@ -1,0 +1,146 @@
+---
+import { site, nav, contact } from '../data/site';
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  data-header
+>
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="#top" class="nav-brand flex items-center gap-2.5 font-display text-xl font-semibold">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-leaf-600 text-cream shadow-md ring-1 ring-black/10">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.44-7.93-2.81 2.28-4.75 5.54-5.45 9.24 2.61 1.4 5.94 1 8.09-1.15C19.43 14.72 20 4 20 4S9.32 4.57 6.05 8.05z"/>
+        </svg>
+      </span>
+      <span>{site.name}</span>
+    </a>
+
+    <!-- Nawigacja desktop -->
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link text-sm font-medium transition-colors">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href={contact.phoneHref}
+      class="hidden rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-cream shadow-sm ring-1 ring-cream/20 transition-colors hover:bg-leaf-600 md:inline-block"
+    >
+      Zadzwoń
+    </a>
+
+    <!-- Przycisk menu mobilnego -->
+    <button
+      type="button"
+      data-menu-toggle
+      aria-label="Otwórz menu"
+      aria-expanded="false"
+      class="nav-burger grid h-10 w-10 place-items-center rounded-lg md:hidden"
+    >
+      <svg data-icon-menu width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg data-icon-close class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Menu mobilne -->
+  <div
+    data-mobile-menu
+    class="hidden border-t border-leaf-100 bg-cream/95 backdrop-blur md:hidden"
+  >
+    <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-menu-link
+              class="block rounded-lg px-3 py-3 text-base font-medium text-ink/90 hover:bg-leaf-50"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href={contact.phoneHref}
+          class="mt-2 block rounded-full bg-leaf px-5 py-3 text-center text-base font-semibold text-cream"
+        >
+          Zadzwoń: {contact.phone}
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  /* Stan domyślny (u góry, nad zdjęciem hero) — jasny tekst z cieniem dla czytelności */
+  .nav-brand,
+  .nav-link,
+  .nav-burger {
+    color: var(--color-cream);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  }
+  .nav-link:hover {
+    color: var(--color-harvest);
+  }
+
+  /* Po przewinięciu (jasne tło nagłówka) — ciemny tekst bez cienia */
+  [data-header].is-scrolled .nav-brand {
+    color: var(--color-leaf-700);
+    text-shadow: none;
+  }
+  [data-header].is-scrolled .nav-link,
+  [data-header].is-scrolled .nav-burger {
+    color: var(--color-ink);
+    text-shadow: none;
+  }
+  [data-header].is-scrolled .nav-link:hover {
+    color: var(--color-leaf-700);
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+
+  // Tło + kolor tekstu nagłówka po przewinięciu
+  const onScroll = () => {
+    if (window.scrollY > 20) {
+      header?.classList.add('is-scrolled', 'bg-cream/90', 'backdrop-blur', 'shadow-sm');
+    } else {
+      header?.classList.remove('is-scrolled', 'bg-cream/90', 'backdrop-blur', 'shadow-sm');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Menu mobilne
+  const iconMenu = toggle?.querySelector('[data-icon-menu]');
+  const iconClose = toggle?.querySelector('[data-icon-close]');
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+    iconMenu?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  };
+  const closeMenu = () => setOpen(false);
+  toggle?.addEventListener('click', () => {
+    setOpen(menu?.classList.contains('hidden') ?? true);
+  });
+  document.querySelectorAll('[data-menu-link]').forEach((l) => l.addEventListener('click', closeMenu));
+</script>

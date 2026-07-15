@@ -1,0 +1,62 @@
+---
+import { site, contact, nav, author } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-leaf-800 text-cream/80">
+  <div class="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    <div class="sm:col-span-2 lg:col-span-2">
+      <a href="#top" class="flex items-center gap-2.5 font-display text-xl font-semibold text-cream">
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-leaf-600 text-cream ring-1 ring-cream/20">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.44-7.93-2.81 2.28-4.75 5.54-5.45 9.24 2.61 1.4 5.94 1 8.09-1.15C19.43 14.72 20 4 20 4S9.32 4.57 6.05 8.05z"/>
+          </svg>
+        </span>
+        {site.name}
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-cream/70">
+        {site.description}
+      </p>
+    </div>
+
+    <div>
+      <h4 class="font-display text-base font-semibold text-cream">Nawigacja</h4>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((item) => (
+          <li><a href={item.href} class="transition-colors hover:text-harvest">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-display text-base font-semibold text-cream">Kontakt</h4>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href={contact.phoneHref} class="transition-colors hover:text-harvest">{contact.phone}</a></li>
+        <li>{contact.address}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-cream/60 sm:flex-row lg:px-8">
+      <p>© {year} {site.name}. Wszystkie prawa zastrzeżone.</p>
+      <p class="text-center">
+        Strona wykonana przez firmę{' '}
+        <a
+          href={author.url}
+          target="_blank"
+          rel="noopener"
+          class="font-semibold text-cream/85 underline decoration-cream/30 underline-offset-2 transition-colors hover:text-harvest"
+        >
+          {author.name}
+        </a>
+        {author.phone && (
+          <>
+            {' · '}
+            <a href={author.phoneHref} class="transition-colors hover:text-harvest">{author.phone}</a>
+          </>
+        )}
+      </p>
+    </div>
+  </div>
+</footer>

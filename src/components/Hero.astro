@@ -1,0 +1,77 @@
+---
+import { site, contact } from '../data/site';
+
+/**
+ * Zdjęcie tła hero. Puste = pokazuje naturalny gradient jako tło.
+ */
+const heroImage = '/img/home.webp';
+---
+
+<section id="top" class="relative flex min-h-[92vh] items-center overflow-hidden">
+  <!-- Tło -->
+  {heroImage ? (
+    <img src={heroImage} alt="" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+  ) : (
+    <div class="absolute inset-0 bg-gradient-to-br from-leaf-700 via-leaf-600 to-earth-dark"></div>
+  )}
+  <div class="absolute inset-0 bg-gradient-to-t from-earth-dark/70 via-leaf-800/40 to-leaf-800/20"></div>
+
+  <!-- Dekoracyjne "ziarna" -->
+  <div class="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-harvest/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-leaf-300/20 blur-3xl"></div>
+
+  <div class="relative mx-auto grid w-full max-w-6xl gap-10 px-5 pt-28 pb-16 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-cream/15 px-4 py-1.5 text-sm font-medium text-cream backdrop-blur">
+        <span class="h-1.5 w-1.5 rounded-full bg-harvest"></span>
+        {site.tagline} · Trzeszyn
+      </p>
+
+      <h1 class="font-display text-4xl font-semibold leading-[1.05] text-cream sm:text-5xl lg:text-6xl">
+        Świeże jaja, warzywa i zioła
+        <span class="text-harvest"> prosto z pola</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream/85">
+        {site.description}
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href="#produkty"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-harvest px-7 py-3.5 font-semibold text-earth-dark shadow-lg transition-transform hover:-translate-y-0.5"
+        >
+          Zobacz produkty
+        </a>
+        <a
+          href={contact.phoneHref}
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 bg-cream/10 px-7 py-3.5 font-semibold text-cream backdrop-blur transition-colors hover:bg-cream/20"
+        >
+          Zamów: {contact.phone}
+        </a>
+      </div>
+
+      <dl class="mt-12 grid max-w-md grid-cols-3 gap-6 text-cream">
+        <div>
+          <dt class="font-display text-3xl font-semibold text-harvest">100%</dt>
+          <dd class="text-sm text-cream/75">naturalne</dd>
+        </div>
+        <div>
+          <dt class="font-display text-3xl font-semibold text-harvest">24h</dt>
+          <dd class="text-sm text-cream/75">od pola do stołu</dd>
+        </div>
+        <div>
+          <dt class="font-display text-3xl font-semibold text-harvest">0</dt>
+          <dd class="text-sm text-cream/75">pośredników</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Fala u dołu -->
+  <div class="absolute bottom-0 left-0 right-0 leading-none text-cream">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="h-12 w-full sm:h-16" fill="currentColor">
+      <path d="M0,40 C240,80 480,0 720,20 C960,40 1200,80 1440,48 L1440,80 L0,80 Z"></path>
+    </svg>
+  </div>
+</section>
