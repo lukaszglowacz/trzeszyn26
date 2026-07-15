@@ -15,7 +15,7 @@ export const site = {
     'Świeże jaja, warzywa i zioła prosto z naszego gospodarstwa w Trzeszynie. Zbierane rano, u Ciebie tego samego dnia.',
   // Krótki opis do SEO (meta description)
   seoDescription:
-    'Trzeszyn 26 – rodzinne gospodarstwo. Świeże jaja od kur z wolnego wybiegu, sezonowe warzywa i zioła. Sprzedaż bezpośrednia i dostawa lokalna.',
+    'Rodzinne gospodarstwo Trzeszyn 26 – świeże jaja z wolnego wybiegu, sezonowe warzywa i zioła. Sprzedaż i dostawa lokalna.',
   domain: 'https://trzeszyn26.vercel.app',
 };
 
